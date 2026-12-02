@@ -1,4 +1,4 @@
-![Fawn Orchard carving, the Stinger chisel-sharpening robot, the K concrete vessel mold and the dovetail glove, on black](.github/banner.png)
+![Alican Rowe: the Stinger chisel-sharpening robot, the K vessel mold and the dovetail glove, on black](.github/banner.png)
 
 # Alican Rowe
 
