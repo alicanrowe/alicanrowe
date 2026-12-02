@@ -4,7 +4,9 @@
 
 I design and make things, and build the tools that check them. Current work: **PHLASMA**, a CAD suite built for agents rather than for a person at a mouse; **Stinger**, a chisel-sharpening robot; **K**, a concrete vessel and its multi-part mold; a dovetail leather glove; and **Fawn Orchard**, a carved walnut piece (Parsons final project).
 
-![How many parts the K mold and Stinger have, and what was checked: 53 mold parts in 29 demold steps with no collisions; 39 Stinger parts, 38 joints, 72 poses, no clashes](.github/mold-complexity.png)
+![All 53 parts of the K mold laid out on black: 31 pale shell pieces and 22 red cores](.github/knoll-k-mold.png)
+
+![All 91 made parts of Stinger laid out on black at one scale: laser-cut plates, CNC parts and printed parts](.github/knoll-stinger.png)
 
 Work lives at [alicanrowe.com](https://www.alicanrowe.com) and [phlasma.com](https://www.phlasma.com). The repos here are the Claude skills behind it: each one packs the rules, checks and scripts for one craft, so a design can be modelled, checked and rendered before anything is cut, cast or poured.
 
