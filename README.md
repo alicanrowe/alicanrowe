@@ -4,7 +4,7 @@
 
 I design and make things, and build the tools that check them. Current work: **PHLASMA**, a CAD suite built for agents rather than for a person at a mouse; **Stinger**, a chisel-sharpening robot; **K**, a concrete vessel and its multi-part mold; a dovetail leather glove; and **Fawn Orchard**, a carved walnut piece (Parsons final project).
 
-![All 53 parts of the K mold laid out on black: 31 pale shell pieces and 22 red cores](.github/knoll-k-mold.png)
+![All 53 parts of the K mold laid out on black: 31 pale shell pieces and 22 teal cores](.github/knoll-k-mold.png)
 
 ![All 91 made parts of Stinger laid out on black at one scale: laser-cut plates, CNC parts and printed parts](.github/knoll-stinger.png)
 
