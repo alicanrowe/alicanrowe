@@ -1,6 +1,10 @@
-![alican rowe studio: PM case, sawhorse, Shrine bench, K, Stay chair, Whorl and two Imago jewelry pieces rendered together in one scene](.github/banner.png)
+![Fawn Orchard carving, the Stinger chisel-sharpening robot, the K concrete vessel mold and the dovetail glove, on black](.github/banner.png)
 
-Work lives at [alicanrowe.com](https://www.alicanrowe.com). The repos here are the Claude skills behind it: each one packs the rules, checks and scripts for one craft, so a design can be modelled, checked and rendered before anything is cut, cast or poured.
+# Alican Rowe
+
+I design and make things, and build the tools that check them. Current work: **PHLASMA**, a CAD suite built for agents rather than for a person at a mouse; **Stinger**, a chisel-sharpening robot; **K**, a concrete vessel and its multi-part mold; a dovetail leather glove; and **Fawn Orchard**, a carved walnut piece (Parsons final project).
+
+Work lives at [alicanrowe.com](https://www.alicanrowe.com) and [phlasma.com](https://www.phlasma.com). The repos here are the Claude skills behind it: each one packs the rules, checks and scripts for one craft, so a design can be modelled, checked and rendered before anything is cut, cast or poured.
 
 ### Making things
 
