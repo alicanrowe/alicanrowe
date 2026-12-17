@@ -1,40 +1,50 @@
-![Alican Rowe: the Stinger chisel-sharpening robot, the K vessel mold and the dovetail glove, on black](.github/banner.png)
+![Stinger, the K vessel mold and the dovetail glove, on black](.github/banner.png)
 
 # Alican Rowe
 
-I design and make things, and build the tools that check them. Current work: **PHLASMA**, a CAD suite built for agents rather than for a person at a mouse; **Stinger**, a chisel-sharpening robot; **K**, a concrete vessel and its multi-part mold; a dovetail leather glove; and **Fawn Orchard**, a carved walnut piece (Parsons final project).
+Designer-maker building **PHLASMA**: a design tool for robots and platforms where an agent submits a job, a deterministic judge checks the physics, and the result is a sealed evidence record anyone can verify offline.
 
-![The assembled K mold drawn in outline beside all 53 of its parts laid flat; printed parts in teal](.github/k-parts.png)
+## The 60-second version
 
-![Stinger from the side in outline beside all 91 made parts laid flat; printed parts in teal](.github/stinger-parts.png)
-
-Work lives at [alicanrowe.com](https://www.alicanrowe.com) and [phlasma.com](https://www.phlasma.com). The repos here are the Claude skills behind it: each one packs the rules, checks and scripts for one craft, so a design can be modelled, checked and rendered before anything is cut, cast or poured.
-
-### Making things
-
-| Skill | What it does |
+| | |
 |---|---|
-| [hardwood-furniture-cad](https://github.com/alicanrowe/hardwood-furniture-cad) | Solid-wood furniture in CAD: joinery, wood movement, drawings, cut lists, renders |
-| [sculpted-metal-casting](https://github.com/alicanrowe/sculpted-metal-casting) | Cast-metal jewelry and furniture that looks hand-carved and actually casts |
-| [concrete-mold-casting](https://github.com/alicanrowe/concrete-mold-casting) | Multi-part molds for concrete and GFRC, checked before printing or pouring |
-| [seating-load-check](https://github.com/alicanrowe/seating-load-check) | Pass or fail for anything people sit on, from the CAD model |
-| [boots-and-bags](https://github.com/alicanrowe/boots-and-bags) | Leather boots and bags on a real last, flattened into 1:1 patterns |
-| [shop-machine-cad](https://github.com/alicanrowe/shop-machine-cad) | Small machines and jigs modelled to their real bought parts |
+| **Problem** | Hardware designs ship with claims ("the motor has margin", "the mold has draft") that a reviewer cannot re-check. Agents make this worse: fast output, no audit trail. |
+| **System** | [phlasma-studio](https://github.com/alicanrowe/phlasma-studio): constraint-driven parametric CAD, mechanism and drive checks against vendor motor curves, tolerance stack-ups, MuJoCo robot sims, STEP in and out. Apache-2.0, Python, one Rust verifier. |
+| **Proven** | 342 test functions, 213 merged PRs. CI, docker, regression and repro workflows green on `main` (16 Dec 2026); the `portable` build workflow is red and being fixed. Stinger r14b: every row passes in `phlasma verify`, with the balance recomputed by hand ([report](https://github.com/alicanrowe/phlasma-studio/blob/main/examples/mech/stinger_r14/reports/stinger_r14_balance_independent.md)). Held-out STEP tests are published with their failures. |
+| **Run it** | `pip install "git+https://github.com/alicanrowe/phlasma-studio[robot]"` then `phlasma verify examples/mech/stinger_r14/stinger_r14.verify.json --out out`. Details in the [repo README](https://github.com/alicanrowe/phlasma-studio#readme). |
+| **Next** | Build and measure. Nothing below has been built, printed, poured or cut yet. The first bench tests (stone friction, honing removal rate) are written; the numbers that would calibrate the simulator do not exist until they run. |
 
-### Taste, pages and process
+Status words used below: **designed** (CAD exists), **simulated** (physics run on it), **verified** (checked by a deterministic judge and sealed), **built** (exists in the world). Today nothing here is built.
 
-| Skill | What it does |
-|---|---|
-| [design-taste](https://github.com/alicanrowe/design-taste) | Principles, banned moves, a rubric and a verbatim critique log |
-| [website-publishing](https://github.com/alicanrowe/website-publishing) | Portfolio pages with renders, a 3D viewer, drawings and specs |
-| [deconstruct](https://github.com/alicanrowe/deconstruct) | Take a feature apart, rebuild it, then design something original |
-| [human-voice](https://github.com/alicanrowe/human-voice) | Write in someone's own words, nothing invented |
-| [eta-estimating](https://github.com/alicanrowe/eta-estimating) | Time estimates from measured baselines |
-| [request-handoffs](https://github.com/alicanrowe/request-handoffs) | A request ledger for multi-thread agent projects |
-| [offload-to-chatgpt](https://github.com/alicanrowe/offload-to-chatgpt) | Hand bulk work to Codex and videos to Gemini when it's cheaper |
+## How a design gets judged
 
-### Life admin
+```mermaid
+flowchart LR
+  J["JSON job<br/>requirements + inputs"] --> D["Deterministic judge<br/>named algorithms, seeded"]
+  D --> E["Evidence record<br/>verdict, margin, assumptions, open items"]
+  E --> S["Seal<br/>SHA-256 chain, optional Ed25519"]
+  S --> V["Offline verify<br/>Python or static Rust binary"]
+```
 
-[llc-management](https://github.com/alicanrowe/llc-management) · [school-applications](https://github.com/alicanrowe/school-applications) · [alumni-account-access](https://github.com/alicanrowe/alumni-account-access) · [housing-search](https://github.com/alicanrowe/housing-search)
+A language model may read the input sentence and nothing else. Every judgement is a named algorithm with a reference and a validation, or the record says "none yet" and lists it as open. Tamper with a sealed record and verification fails.
 
-<sub>Each skill installs by copying its folder to `~/.claude/skills/`. MIT licensed.</sub>
+## Current work
+
+| Project | State on 17 Dec 2026 | Evidence |
+|---|---|---|
+| **Stinger**: a revolver robot that sharpens a full chisel set on Ohishi stones | Designed and verified in simulation (r14b). Order and cut package prepared; drives checked against vendor pull-out charts; balance recomputed by hand. **Not built.** Weakest input: stone friction is assumed, a bench pull test would settle it. | [examples/mech/stinger_r14](https://github.com/alicanrowe/phlasma-studio/tree/main/examples/mech/stinger_r14) |
+| **K**: a concrete vessel and its 53-part multi-part printable mold | Rev d passes thickness and draft gates (recorded results; the mold source is private, so CI does not re-run them). Three 6 mm thin spots are documented, not forced. **Nothing printed or poured.** | [examples/cad/k_mold](https://github.com/alicanrowe/phlasma-studio/tree/main/examples/cad/k_mold) |
+| **IKIYA**: a laser-cut leather coat | In progress. Cloth-sim gates (seam 3 mm, stretch 3 %, penetration 0.5 %) recorded as rows. | [examples/cad/ikiya](https://github.com/alicanrowe/phlasma-studio/tree/main/examples/cad/ikiya) |
+
+![The assembled K mold in outline beside all 53 of its parts laid flat](.github/k-parts.png)
+
+![Stinger in outline beside all 91 made parts laid flat](.github/stinger-parts.png)
+
+## Also
+
+- **MOTHRON** ([mothron.com](https://mothron.com)): an abliterated model family, large "Trons" and small "Moths". Weapons and malware end uses stay refused. Source is private. A public small model: [phlasma/Qwen3-4B-Instruct-2507-heretic](https://huggingface.co/phlasma/Qwen3-4B-Instruct-2507-heretic) (15 Dec 2026), derived from Qwen3-4B-Instruct-2507 with the heretic method by p-e-w.
+- **P0XTER** ([p0xter.com](https://p0xter.com)): a prompt router and second brain; [live.p0xter.com](https://live.p0xter.com) shows machine load.
+- **Compute:** a home tower with an RTX 4090 and a DGX Spark run the sims.
+- **Skills:** 17 small Claude Code skills for design and making ([hardwood-furniture-cad](https://github.com/alicanrowe/hardwood-furniture-cad), [seating-load-check](https://github.com/alicanrowe/seating-load-check), [website-publishing](https://github.com/alicanrowe/website-publishing), [design-taste](https://github.com/alicanrowe/design-taste) and others). Supporting tools, not the lead.
+
+Portfolio: [alicanrowe.com](https://www.alicanrowe.com) · Product: [phlasma.com](https://www.phlasma.com)
